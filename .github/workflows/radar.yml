@@ -12,6 +12,10 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,4 +29,6 @@ jobs:
           INGEST_KEY: ${{ secrets.INGEST_KEY }}
           CULTS_USER: ${{ secrets.CULTS_USER }}
           CULTS_KEY: ${{ secrets.CULTS_KEY }}
+          SHARD_INDEX: ${{ matrix.shard }}
+          SHARD_TOTAL: 15
         run: node worker.js

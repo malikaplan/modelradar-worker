@@ -160,7 +160,9 @@ async function fetchMakerWorld(browser, query) {
 }
 
 (async () => {
-  const slot = Math.floor(Date.now() / (15 * 60 * 1000));
+  const shardIndex = parseInt(process.env.SHARD_INDEX || '0', 10) || 0;
+  const shardTotal = parseInt(process.env.SHARD_TOTAL || '1', 10) || 1;
+  const slot = Math.floor(Date.now() / (15 * 60 * 1000)) * shardTotal + shardIndex;
   let totalSent = 0;
 
   // 1. MakerWorld (GitHub 7GB RAM ile güçlü tarama — genel akış + 5 farklı kapsam)
